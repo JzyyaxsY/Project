@@ -1,0 +1,40 @@
+/* 页面基础样式 */
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; /* 设置字体 */
+    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%); /* 渐变背景 */
+    color: #1e293b; /* 文字颜色 */
+    display: flex; /* flex 布局 */
+    flex-direction: column; /* 垂直排列 */
+    justify-content: center; /* 垂直居中 */
+    align-items: center; /* 水平居中 */
+    height: 100vh; /* 占满整个视口高度 */
+    margin: 0; /* 清除默认 margin */
+    padding: 20px; /* 页面内边距 */
+}
+
+/* 提示信息样式 */
+h2 {
+    font-size: 2rem; /* 字体大小 */
+    font-weight: 700; /* 粗体 */
+    margin-bottom: 30px; /* 底部间距 */
+    text-align: center; /* 居中对齐 */
+    color: #0f172a; /* 深色文字 */
+}
+
+/* 返回按钮样式 */
+a {
+    display: inline-block; /* 内联块 */
+    padding: 12px 24px; /* 内边距 */
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); /* 渐变背景 */
+    color: white; /* 字体颜色 */
+    text-decoration: none; /* 去掉下划线 */
+    border-radius: 12px; /* 圆角 */
+    font-weight: 600; /* 半粗体 */
+    transition: all 0.3s ease; /* 悬停过渡效果 */
+}
+
+/* 返回按钮悬停效果 */
+a:hover {
+    transform: translateY(-2px); /* 上移 */
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3); /* 阴影 */
+}

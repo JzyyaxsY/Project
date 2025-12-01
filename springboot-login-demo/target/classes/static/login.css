@@ -1,0 +1,264 @@
+/* ===== 全局基础样式 ===== */
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; /* 字体栈 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); /* 页面渐变背景 */
+    min-height: 100vh; /* 占满视口高度 */
+    display: flex; /* 弹性布局 */
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+    margin: 0; /* 清除默认外边距 */
+    padding: 20px; /* 页面内边距 */
+    position: relative; /* 相对定位 */
+    overflow: hidden; /* 隐藏超出内容（用于粒子背景） */
+}
+
+/* ===== 背景粒子层 ===== */
+.background-particles {
+    position: absolute; /* 绝对定位 */
+    inset: 0; /* 顶、底、左、右均为0 */
+    z-index: -1; /* 放在内容后面 */
+}
+
+/* ===== 单个粒子 ===== */
+.particle {
+    position: absolute; /* 绝对定位 */
+    background: rgba(255, 255, 255, 0.3); /* 半透明白色 */
+    border-radius: 50%; /* 圆形粒子 */
+    animation: float 15s infinite linear; /* 上下浮动动画 */
+}
+
+/* ===== 粒子浮动动画 ===== */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); } /* 初始与结束位置 */
+    50% { transform: translateY(-20px) rotate(180deg); } /* 中间上浮并旋转 */
+}
+
+/* ===== 页面主布局容器 ===== */
+.login-layout {
+    display: flex; /* 水平布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    gap: 80px; /* 左右间距 */
+    max-width: 900px; /* 最大宽度 */
+    width: 100%; /* 占满可用宽度 */
+}
+
+/* ===== 左侧标题区域 ===== */
+.title-section {
+    flex: 1; /* 占据一半空间 */
+    display: flex; /* 弹性布局 */
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* ===== 左侧标题文字 ===== */
+.title-section h2 {
+    font-size: 80px; /* 字号 */
+    font-weight: 700; /* 粗体 */
+    background: linear-gradient(135deg, #2d3748, #4a5568); /* 文字渐变背景 */
+    -webkit-background-clip: text; /* 背景裁剪为文字 */
+    color: transparent; /* 文字透明显示渐变色 */
+    text-align: center; /* 居中 */
+    margin-bottom: 35px; /* 底部间距 */
+    position: relative; /* 用于伪元素定位 */
+}
+
+/* ===== 标题下划线动画 ===== */
+.title-section h2::after {
+    content: ''; /* 伪元素 */
+    display: block; /* 块级显示 */
+    width: 150px; /* 下划线宽度 */
+    height: 4px; /* 下划线高度 */
+    background: linear-gradient(to right, #4CAF50, #2196F3, #9C27B0); /* 三色渐变线 */
+    margin: 15px auto 0; /* 居中显示 */
+    border-radius: 4px; /* 圆角 */
+    animation: shimmer 2s infinite; /* 闪烁动画 */
+}
+
+/* ===== 下划线闪烁动画 ===== */
+@keyframes shimmer {
+    0%, 100% { opacity: 1; } /* 完全显示 */
+    50% { opacity: 0.7; } /* 半透明闪烁 */
+}
+
+/* ===== 表单样式 ===== */
+form {
+    width: 700px; /* 固定宽度 */
+    padding: 50px 45px; /* 内边距 */
+    background: rgba(255, 255, 255, 0.98); /* 半透明白色 */
+    border-radius: 24px; /* 圆角 */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); /* 阴影 */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* 半透明边框 */
+    backdrop-filter: blur(20px); /* 背景模糊 */
+    position: relative; /* 相对定位 */
+    animation: fadeInUp 0.8s ease-out; /* 入场动画 */
+    transition: all 0.4s; /* 平滑过渡 */
+}
+
+/* ===== 表单悬停效果 ===== */
+form:hover {
+    transform: translateY(-8px) scale(1.02); /* 上浮并放大 */
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2); /* 阴影更深 */
+}
+
+/* ===== 表单光扫伪元素 ===== */
+form::before {
+    content: ''; /* 光扫层 */
+    position: absolute; /* 绝对定位 */
+    inset: 0; /* 全覆盖 */
+    left: -30%; /* 从左侧开始 */
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); /* 光扫渐变 */
+    transition: left 0.6s; /* 过渡动画 */
+}
+form:hover::before { left: 100%; } /* 光扫移动到右侧 */
+
+/* ===== 输入框容器 ===== */
+.input-group {
+    margin-bottom: 30px; /* 每个输入框间距 */
+}
+
+/* ===== 输入框样式 ===== */
+input {
+    width: 98%; /* 占满容器 */
+    padding: 18px 18px; /* 内边距 */
+    border: 2px solid #e3eefe; /* 边框颜色 */
+    border-radius: 16px; /* 圆角 */
+    font-size: 16px; /* 字体大小 */
+    background: #f8fafc; /* 浅灰背景 */
+    transition: all 0.3s; /* 平滑过渡 */
+}
+
+/* ===== 输入框聚焦效果 ===== */
+input:focus {
+    outline: none; /* 去除外框 */
+    border-color: #4CAF50; /* 绿色边框 */
+    background: #fff; /* 变为白色背景 */
+    box-shadow: 0 0 0 4px rgba(76,175,80,0.15); /* 外发光 */
+    transform: translateY(-4px); /* 上浮轻微移动 */
+}
+
+/* ===== 按钮样式 ===== */
+button {
+    width: 100%; /* 宽度自适应 */
+    padding: 18px; /* 内边距 */
+    margin: 35px 0 20px; /* 上下间距 */
+    border: none; /* 无边框 */
+    border-radius: 16px; /* 圆角 */
+    background: linear-gradient(135deg, #4CAF50, #2196F3, #9C27B0); /* 三色渐变背景 */
+    background-size: 200% 200%; /* 扩展背景用于动画 */
+    color: #fff; /* 字体白色 */
+    font-size: 17px; /* 字号 */
+    font-weight: 600; /* 粗体 */
+    cursor: pointer; /* 手型光标 */
+    position: relative; /* 相对定位 */
+    overflow: hidden; /* 隐藏伪元素溢出 */
+    transition: all 0.4s; /* 平滑动画 */
+    box-shadow: 0 6px 20px rgba(76,175,80,0.3); /* 阴影 */
+}
+
+/* ===== 按钮光扫效果 ===== */
+button::before {
+    content: ''; /* 光扫伪元素 */
+    position: absolute;
+    inset: 0;
+    left: -100%; /* 从左侧开始 */
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); /* 渐变光扫 */
+    transition: left 0.6s;
+}
+button:hover::before { left: 100%; } /* 光扫向右移动 */
+
+/* ===== 按钮悬停效果 ===== */
+button:hover {
+    transform: translateY(-4px); /* 上浮 */
+    background-position: 100% 100%; /* 渐变移动 */
+    box-shadow: 0 12px 30px rgba(76,175,80,0.4); /* 阴影加深 */
+    letter-spacing: 0.5px; /* 增加字间距 */
+}
+
+/* ===== 按钮火箭图标 ===== */
+button::after {
+    content: '🚀'; /* 火箭emoji */
+    position: absolute; /* 绝对定位 */
+    right: -20px; /* 初始隐藏 */
+    top: 50%; /* 垂直居中 */
+    transform: translateY(-50%); /* 居中修正 */
+    opacity: 0; /* 透明 */
+    transition: all 0.3s; /* 平滑过渡 */
+}
+button:hover::after {
+    right: 20px; /* 移动到按钮内 */
+    opacity: 1; /* 显示 */
+}
+
+/* ===== 按钮加载状态动画 ===== */
+button.loading::after {
+    content: '⏳'; /* 加载中emoji */
+    animation: spin 1s linear infinite; /* 旋转动画 */
+}
+@keyframes spin {
+    to { transform: rotate(360deg); } /* 旋转一周 */
+}
+
+/* ===== 表单页脚 ===== */
+.form-footer {
+    text-align: center; /* 居中对齐 */
+    margin-top: 25px; /* 顶部间距 */
+    color: #718096; /* 灰色字体 */
+    font-size: 14px; /* 小字号 */
+}
+.form-footer a {
+    position: relative; /* 相对定位 */
+    color: inherit; /* 继承颜色 */
+    text-decoration: none; /* 去下划线 */
+}
+.form-footer a::after {
+    content: ''; /* 下划线伪元素 */
+    position: absolute;
+    bottom: 0; /* 贴底 */
+    left: 0;
+    width: 0; /* 初始宽度为0 */
+    height: 2px; /* 细线 */
+    background: linear-gradient(to right, #4CAF50, #2196F3); /* 渐变色线 */
+    transition: width 0.3s; /* 动画 */
+}
+.form-footer a:hover::after { width: 100%; } /* 悬停时展开 */
+
+/* ===== 入场动画（上浮淡入） ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); } /* 初始下移 */
+    to { opacity: 1; transform: translateY(0); } /* 上浮显现 */
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 768px) {
+    .login-layout { flex-direction: column; gap: 40px; } /* 垂直排列 */
+    .title-section h2 { font-size: 36px; } /* 缩小标题字号 */
+    form { width: 90%; padding: 40px 30px; } /* 调整表单大小 */
+}
+
+/* 错误文字 */
+.error-text {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+
+/* 左上角 logo */
+.logo {
+    width: 180px; /* 设置 logo 宽度为 80 像素 */
+    height: auto; /* 高度自适应，保持图片或 SVG 的原比例 */
+    position: absolute; /* 绝对定位，脱离文档流 */
+    top: 50px; /* 距离页面顶部 20px */
+    left: 20px; /* 距离页面左侧 20px */
+    z-index: 1000; /* 设置层级，确保 logo 在其他元素上方 */
+    animation: float 3s ease-in-out infinite; /* 为 logo 添加上下浮动动画，3 秒一循环，无限次 */
+
+}
+
+/* logo 上下浮动动画 */
+@keyframes float {
+    0%, 100% { transform: translateY(0); } /* 动画开始和结束时 Y 轴偏移为 0 */
+    50% { transform: translateY(-10px); } /* 动画中间时 logo 向上移动 10px */
+}
+

@@ -1,0 +1,98 @@
+/* 页面整体背景和字体设置 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* 页面字体 */
+    background-color: #f5f7fa; /* 浅灰背景 */
+    margin: 0;
+    padding: 20px;
+}
+
+/* 页面标题样式 */
+h2 {
+    text-align: center; /* 居中标题 */
+    color: #ffffff; /* 白色字体 */
+    font-size: 36px; /* 字体大小 */
+    margin: 0 0 20px 0; /* 上下间距，上方0，下方20px */
+    padding: 10px 0;
+    background-color: #3dbae8; /* 背景色 */
+    border-radius: 5px; /* 圆角 */
+}
+
+/* 表单整体布局 */
+form {
+    display: flex; /* 使用 flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: flex-start; /* 元素靠左对齐 */
+    gap: 10px; /* 元素间距 */
+    margin-bottom: 20px; /* 表单和表格间距 */
+}
+
+/* 表单标签样式 */
+form label {
+    font-weight: bold;
+}
+
+/* 下拉框样式 */
+form select {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* 按钮样式 */
+form button {
+    background-color: #17caca; /* 按钮颜色 */
+    color: #ffffff; /* 字体颜色 */
+    font-size: 16px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px; /* 圆角 */
+    cursor: pointer; /* 鼠标悬停手型 */
+    transition: background-color 0.3s;
+    margin-left: auto; /* 按钮靠右 */
+}
+
+form button:hover {
+    background-color: #139898; /* 悬停效果 */
+}
+
+/* 表格整体样式 */
+table {
+    width: 100%; /* 表格宽度100% */
+    border-collapse: collapse; /* 合并边框 */
+    background-color: #ffffff; /* 表格白底 */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* 轻微阴影 */
+}
+
+/* 表头样式 */
+th {
+    background-color: #3dbae8; /* 表头背景色 */
+    color: #ffffff; /* 白色字体 */
+    padding: 12px; /* 内边距 */
+    text-align: left;
+}
+
+/* 表格单元格样式 */
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc; /* 底部边框 */
+}
+
+/* 表格行悬停效果 */
+tr:hover {
+    background-color: #f1f7fc; /* 悬停背景 */
+}
+
+/* 返回按钮样式 */
+a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #3dbae8;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+a:hover {
+    background-color: #2d8db5;
+}

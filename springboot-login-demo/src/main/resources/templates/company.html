@@ -1,0 +1,89 @@
+<!DOCTYPE html> <!-- 声明文档类型为HTML5 -->
+<html xmlns:th="http://www.thymeleaf.org"> <!-- 开始HTML文档，Thymeleaf命名空间用于Spring模板引擎 -->
+<head> <!-- 页面头部 -->
+    <title>Company Registration</title> <!-- 页面标题 -->
+    <!-- 引入 Font Awesome 图标库，用于LOGO和装饰 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入自定义CSS样式 -->
+    <link rel="stylesheet" th:href="@{/company.css}">
+</head>
+<body> <!-- 页面主体开始 -->
+
+<!-- 背景粒子容器 -->
+<div class="background"> <!-- 背景层，用于显示粒子动画 -->
+    <div class="particle particle1"></div> <!-- 粒子1 -->
+    <div class="particle particle2"></div> <!-- 粒子2 -->
+    <div class="particle particle3"></div> <!-- 粒子3 -->
+    <div class="particle particle4"></div> <!-- 粒子4 -->
+    <div class="particle particle5"></div> <!-- 粒子5 -->
+    <div class="particle particle6"></div> <!-- 粒子6 -->
+    <div class="particle particle7"></div> <!-- 粒子7 -->
+    <div class="particle particle8"></div> <!-- 粒子8 -->
+    <div class="particle particle9"></div> <!-- 粒子9 -->
+    <div class="particle particle10"></div> <!-- 粒子10 -->
+</div> <!-- 背景粒子容器结束 -->
+
+<!-- 内容容器 -->
+<div class="container"> <!-- 页面主内容容器，居中显示 -->
+    <div class="form-card"> <!-- 表单卡片容器，带背景和圆角阴影 -->
+        <div class="logo"> <!-- LOGO 容器 -->
+            <i class="fas fa-user-friends friend1"></i> <!-- LOGO图标1 -->
+            <i class="fas fa-user-friends friend2"></i> <!-- LOGO图标2 -->
+            <i class="fas fa-user-friends friend3"></i> <!-- LOGO图标3 -->
+        </div> <!-- LOGO 容器结束 -->
+
+        <h2>Company Registration</h2> <!-- 表单标题 -->
+
+        <!-- 公司注册表单 -->
+        <form th:action="@{/company}" method="post"> <!-- POST提交，Thymeleaf语法指定路径 -->
+            <!-- 公司名称输入框 -->
+            <div class="form-group"> <!-- 表单分组 -->
+                <input type="text" name="name" placeholder=" " required> <!-- 输入框，必填 -->
+                <label>Company Name</label> <!-- 浮动标签 -->
+            </div>
+            <!-- 法定代表人输入框 -->
+            <div class="form-group">
+                <input type="text" name="legalPerson" placeholder=" " required> <!-- 输入框，必填 -->
+                <label>Legal Person</label> <!-- 浮动标签 -->
+            </div>
+            <!-- 公司账户输入框 -->
+            <div class="form-group">
+                <input type="text" name="account" placeholder=" " required> <!-- 输入框，必填 -->
+                <label>Company Account</label> <!-- 浮动标签 -->
+            </div>
+            <!-- 产品类型输入框 -->
+            <div class="form-group">
+                <input type="text" name="type" placeholder=" " required> <!-- 输入框，必填 -->
+                <label>Product Type</label> <!-- 浮动标签 -->
+            </div>
+            <!-- 提交按钮 -->
+            <button type="submit">SUBMIT </button><!-- 表单提交按钮 -->
+            <br>
+            <!-- 链接区域 - 放置在表单右下角 -->
+            <a th:href="@{/company/my}" class="btn-main center-btn">View My Registered Companies</a>
+
+            <a th:href="@{/welcome}" class="btn-main back-btn">Back</a>
+
+
+
+            <div class="features"> <!-- 特性展示区域开始 -->
+                <div class="feature"> <!-- 单个特性项开始 -->
+                    <i class="fas fa-shield-alt"></i> <!-- 安全图标 -->
+                    <p>Safe and reliable</p> <!-- 特性描述文字 -->
+                </div> <!-- 单个特性项结束 -->
+                <div class="feature"> <!-- 单个特性项开始 -->
+                    <i class="fas fa-bolt"></i> <!-- 快速图标 -->
+                    <p>Fast approval</p> <!-- 特性描述文字 -->
+                </div> <!-- 单个特性项结束 -->
+                <div class="feature"> <!-- 单个特性项开始 -->
+                    <i class="fas fa-headset"></i> <!-- 支持图标 -->
+                    <p>Professional support</p> <!-- 特性描述文字 -->
+                </div> <!-- 单个特性项结束 -->
+            </div> <!-- 特性展示区域结束 -->
+
+        </form> <!-- 表单结束 -->
+    </div> <!-- 表单卡片结束 -->
+</div> <!-- 内容容器结束 -->
+
+</body> <!-- 页面主体结束 -->
+</html> <!-- HTML文档结束 -->

@@ -1,0 +1,125 @@
+/* 页面整体样式 */
+/* 背景图片样式 */
+body {
+    margin: 0; /* 去掉默认边距 */
+    padding: 0;
+    height: 100vh; /* 页面高度占满视口 */
+    background-image: url('company-my.png'); /* 替换为你的图片路径 */
+    background-size: cover; /* 图片覆盖整个区域，保持比例 */
+    background-position: center center; /* 图片居中显示 */
+    background-repeat: no-repeat; /* 不重复 */
+    background-attachment: fixed; /* 可选：固定背景，不随滚动移动 */
+linear-gradient(rgba(0, 0, 0, 5.5), rgba(0, 0, 0, 5.5)),
+}
+
+
+/* 页面标题样式 */
+h2 {
+    text-align: center; /* 居中标题 */
+    color: rgb(255, 255, 255); /* 标题颜色 */
+    font-size: 50px;
+    margin:0; /* 标题间距 */
+    margin-bottom: 30px;
+}
+
+/* 表格整体样式 */
+table {
+    width: 100%; /* 表格宽度占满容器 */
+    border-collapse: collapse; /* 合并单元格边框 */
+    background-color: #e1ecea; /* 表格背景白色 */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* 表格阴影 */
+    margin-bottom: 150px;   /* 下方间距*/
+}
+
+/* 表头和表格单元格 */
+th, td {
+    padding: 12px 15px; /* 内边距 */
+    border: 1px solid #ddd; /* 边框颜色 */
+    text-align: left; /* 文本左对齐 */
+    vertical-align: top; /* 垂直对齐顶部 */
+}
+
+/* 表头背景和字体 */
+th {
+    background-color: #e7efed; /* 表头背景色 */
+    color: #000000; /* 表头字体颜色 */
+    font-weight: bold; /* 表头加粗 */
+}
+
+/* 鼠标悬停高亮行 */
+tr:hover {
+    background-color: #f1f1f1; /* 悬停背景色 */
+}
+
+/* 产品类型独占一行 */
+.type-line {
+    display: block; /* 每个类型独占一行 */
+    margin-bottom: 4px; /* 类型之间间距 */
+    font-style: italic; /* 可选，斜体显示 */
+    color: #555; /* 字体颜色稍浅 */
+}
+
+/* 表单容器样式 */
+form {
+    margin-bottom: 20px; /* 表单和表格间距 */
+    background-color: #dce3ec; /* 表单背景 */
+    padding: 20px; /* 内边距 */
+    border-radius: 8px; /* 圆角 */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* 阴影 */
+}
+
+/* 表单标签 */
+form label {
+    display: block; /* 独占一行 */
+    margin-bottom: 15px; /* 标签下间距 */
+    font-weight: bold; /* 标签加粗 */
+}
+
+/* 表单输入框 */
+form input[type="text"],
+form select {
+    width: 100%; /* 输入框宽度占满 */
+    padding: 8px; /* 内边距 */
+    margin-bottom: 25px; /* 下间距 */
+    border: 1px solid #cc9564; /* 边框颜色 */
+    font-size: 17px;
+    border-radius: 4px; /* 圆角 */
+    box-sizing: border-box; /* 包含内边距和边框 */
+}
+
+/* 提交按钮样式 */
+form button {
+    background-color: #62d1d1; /* 按钮背景色 */
+    color: #000000; /* 字体颜色 */
+    font-size: 25px;
+    padding: 10px 20px; /* 内边距 */
+    border: none; /* 无边框 */
+    border-radius: 5px; /* 圆角 */
+    cursor: pointer; /* 鼠标悬停手型 */
+    transition: background-color 0.3s; /* 悬停过渡效果 */
+    float: right; /* 按钮靠右 */
+}
+
+/* 提交按钮悬停效果 */
+form button:hover {
+    background-color: #45a06f; /* 悬停颜色 */
+}
+
+/* 返回链接按钮样式 */
+a {
+    display: inline-block; /* 行内块 */
+    padding: 8px 15px; /* 内边距 */
+    background-color: #8f87c5; /* 链接背景色 */
+    color: white; /* 字体颜色 */
+    text-decoration: none; /* 去掉下划线 */
+    border-radius: 5px; /* 圆角 */
+    transition: background-color 0.3s; /* 悬停过渡效果 */
+    margin-left: 35px; /*给元素左边添加外边距*/
+    margin-bottom: 35px;
+    font-size: 20px;
+}
+
+/* 返回链接悬停效果 */
+a:hover {
+    background-color: #11bfa6; /* 悬停颜色 */
+}

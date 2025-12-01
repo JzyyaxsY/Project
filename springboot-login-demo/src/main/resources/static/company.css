@@ -1,0 +1,306 @@
+/* ========== 全局样式 ========== */
+body {
+    margin: 0; /* 去掉浏览器默认外边距 */
+    padding: 0; /* 去掉浏览器默认内边距 */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* 页面默认字体 */
+    background: linear-gradient(135deg, #0f2027, #1c3b70, #3a6bb8); /* 蓝色渐变背景 */
+    overflow-y: auto; /* 允许垂直滚动 */
+    position: relative; /* 相对定位，为背景粒子提供参照 */
+}
+
+
+/* ========== 背景粒子动画 ========== */
+.background {
+    position: fixed; /* 固定位置，滚动时不动 */
+    top: 0; /* 顶部对齐 */
+    left: 0; /* 左侧对齐 */
+    width: 100%; /* 宽度占满屏幕 */
+    height: 100%; /* 高度占满屏幕 */
+    overflow: hidden; /* 隐藏溢出部分 */
+    z-index: 0; /* 背景层级最低 */
+}
+
+
+.particle {
+    position: absolute; /* 绝对定位 */
+    width: 12px; /* 粒子宽度 */
+    height: 12px; /* 粒子高度 */
+    border-radius: 50%; /* 圆形 */
+    background: rgba(255,255,255,0.3); /* 半透明白色 */
+    box-shadow: 0 0 10px rgba(255,255,255,0.5); /* 光晕效果 */
+    animation: moveParticle 15s infinite ease-in-out alternate; /* 漂浮动画 */
+}
+
+
+/* ----------------- 粒子位置和延迟 ----------------- */
+.particle1 { top: 10%; left: 15%; animation-delay: 0s; } /* 粒子1位置与动画延迟 */
+.particle2 { top: 20%; left: 80%; animation-delay: 2s; } /* 粒子2 */
+.particle3 { top: 50%; left: 50%; animation-delay: 4s; } /* 粒子3 */
+.particle4 { top: 70%; left: 20%; animation-delay: 6s; } /* 粒子4 */
+.particle5 { top: 30%; left: 60%; animation-delay: 8s; } /* 粒子5 */
+.particle6 { top: 80%; left: 40%; animation-delay: 10s; } /* 粒子6 */
+.particle7 { top: 60%; left: 70%; animation-delay: 12s; } /* 粒子7 */
+.particle8 { top: 40%; left: 30%; animation-delay: 14s; } /* 粒子8 */
+.particle9 { top: 25%; left: 45%; animation-delay: 16s; } /* 粒子9 */
+.particle10{ top: 75%; left: 15%; animation-delay: 18s; } /* 粒子10 */
+
+/* ----------------- 粒子漂浮动画 ----------------- */
+@keyframes moveParticle {
+    0% { transform: translate(0,0); } /* 初始位置 */
+    25% { transform: translate(40px, -30px); } /* 向右上偏移 */
+    50% { transform: translate(-30px, 20px); } /* 向左下偏移 */
+    75% { transform: translate(20px, -15px); } /* 微偏移 */
+    100% { transform: translate(0,0); } /* 回到初始位置 */
+}
+
+/* ----------------- 粒子连线 ----------------- */
+.particle::before,
+.particle::after {
+    content: ''; /* 伪元素内容为空 */
+    position: absolute; /* 绝对定位 */
+    width: 150px; /* 线条长度 */
+    height: 2px; /* 线条厚度 */
+    background: rgba(255,255,255,0.1); /* 半透明白线 */
+    top: 50%; /* 垂直居中 */
+    left: 50%; /* 水平居中 */
+    transform-origin: left; /* 旋转中心在左端 */
+}
+
+/* 第一条线旋转动画 */
+.particle::before {
+    transform: rotate(45deg) translateX(-50%) translateY(-50%); /* 初始旋转 */
+    animation: lineRotate1 15s infinite linear; /* 无限旋转动画 */
+}
+
+/* 第二条线旋转动画 */
+.particle::after {
+    transform: rotate(-30deg) translateX(-50%) translateY(-50%); /* 初始旋转 */
+    animation: lineRotate2 12s infinite linear; /* 无限旋转动画 */
+}
+
+/* ----------------- 粒子线条关键帧 ----------------- */
+@keyframes lineRotate1 {
+    0% { transform: rotate(45deg) translateX(-50%) translateY(-50%);}
+    50% { transform: rotate(70deg) translateX(-50%) translateY(-50%);}
+    100% { transform: rotate(45deg) translateX(-50%) translateY(-50%);}
+}
+
+@keyframes lineRotate2 {
+    0% { transform: rotate(-30deg) translateX(-50%) translateY(-50%);}
+    50% { transform: rotate(-60deg) translateX(-50%) translateY(-50%);}
+    100% { transform: rotate(-30deg) translateX(-50%) translateY(-50%);}
+}
+
+
+/* ========== 内容容器 ========== */
+.container {
+    width: 100%; /* 占满宽度 */
+    max-width: 600px; /* 最大宽度 */
+    margin: 50px auto; /* 上下50px，水平居中 */
+    position: relative; /* 相对定位 */
+    z-index: 1; /* 高于背景层 */
+}
+
+/* ----------------- 表单卡片 ----------------- */
+.form-card {
+    background: rgba(255,255,255,0.95); /* 半透明白色背景 */
+    padding: 40px 30px; /* 内边距 */
+    border-radius: 20px; /* 圆角 */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3); /* 阴影效果 */
+    text-align: center; /* 内容居中 */
+    position: relative; /* 允许内部元素绝对定位 */
+}
+
+
+/* ========== LOGO 动画 ========== */
+.logo {
+    font-size: 55px; /* 图标大小 */
+    margin-bottom: 20px; /* 下方间距 */
+    display: flex; /* flex布局 */
+    justify-content: center; /* 水平居中 */
+    gap: 15px; /* 图标间距 */
+}
+
+/* LOGO动画 */
+.logo i {
+    color: #1e90ff; /* 蓝色 */
+    animation: glow 2s ease-in-out infinite alternate, bounce 3s ease-in-out infinite; /* 发光+跳动动画 */
+}
+
+/* 每个LOGO延迟 */
+.friend1 { animation-delay: 0s; }
+.friend2 { animation-delay: 0.3s; }
+.friend3 { animation-delay: 0.6s; }
+
+/* 发光动画关键帧 */
+@keyframes glow {
+    0% { text-shadow: 0 0 5px #1e90ff; }
+    50% { text-shadow: 0 0 25px #1e90ff, 0 0 40px #66a6ff; }
+    100% { text-shadow: 0 0 5px #1e90ff; }
+}
+
+/* 跳动动画关键帧 */
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ----------------- 表单标题 ----------------- */
+h2 {
+    margin-bottom: 30px; /* 下方间距 */
+    font-size: 35px; /* 字体大小 */
+    color: #4ecdc4; /* 文字颜色 */
+}
+
+/* ========== 表单样式 ========== */
+.form-group {
+    position: relative; /* 相对定位，用于浮动标签 */
+    margin-bottom: 25px; /* 下方间距 */
+}
+
+.form-back {
+    font-size:50px;
+    position: absolute;
+    right: 20px;   /* 距离右边 20px */
+    bottom: 20px;  /* 距离底部 20px */
+}
+
+.form-group input {
+    width: 100%; /* 宽度占满父容器 */
+    padding: 25px 5px; /* 内边距 */
+    border-radius: 12px; /* 圆角 */
+    border: 2px solid #96ceb4; /* 边框颜色 */
+    font-size: 20px; /* 输入文字大小 */
+    background: transparent; /* 背景透明 */
+    transition: all 0.3s ease; /* 平滑过渡 */
+}
+
+.form-group label {
+    position: absolute; /* 绝对定位 */
+    top: 50%; /* 垂直居中 */
+    font-size: 20px; /* 标签字体大小 */
+    left: 10px; /* 左间距 */
+    transform: translateY(-50%); /* 修正居中 */
+    color: #555; /* 标签颜色 */
+    pointer-events: none; /* 不响应鼠标 */
+    transition: all 0.3s ease; /* 平滑过渡 */
+}
+
+/* 浮动标签效果 */
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: -10px; /* 上浮 */
+    left: 12px; /* 微调 */
+    font-size: 16px; /* 标签缩小 */
+    color: #1e90ff; /* 标签变蓝 */
+    background: #fff; /* 白色背景覆盖 */
+    padding: 0 5px; /* 内边距 */
+}
+
+/* 输入框聚焦效果 */
+.form-group input:focus {
+    border-color: #1e90ff; /* 蓝色边框 */
+    box-shadow: 0 0 10px rgba(30,144,255,0.5); /* 光晕效果 */
+    outline: none; /* 去掉默认聚焦线 */
+}
+
+
+/* ========== 按钮样式 ========== */
+button[type="submit"] {
+    width: 100%; /* 宽度占满 */
+    padding: 15px; /* 内边距 */
+    border: none; /* 无边框 */
+    border-radius: 15px; /* 圆角 */
+    background: linear-gradient(90deg, #1e3c72, #2a5298); /* 蓝色渐变 */
+    color: #fff; /* 白色字体 */
+    font-size: 16px; /* 字体大小 */
+    font-weight: bold; /* 加粗 */
+    cursor: pointer; /* 鼠标手型 */
+    position: relative; /* 相对定位 */
+    overflow: hidden; /* 隐藏溢出 */
+    transition: all 0.3s ease; /* 平滑过渡 */
+}
+
+/* 提交按钮hover效果 */
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, #2a5298, #1e90ff); /* 渐变切换 */
+    box-shadow: 0 0 15px rgba(30,144,255,0.5); /* 光晕 */
+}
+
+/* 按钮涟漪效果 */
+button[type="submit"]::after {
+    content: ''; /* 空内容 */
+    position: absolute; /* 绝对定位 */
+    width: 100px; /* 圆形初始大小 */
+    height: 100px;
+    background: rgba(255,255,255,0.3); /* 半透明 */
+    top: 50%; /* 居中 */
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* 缩放0 */
+    border-radius: 50%; /* 圆形 */
+    transition: transform 0.5s, opacity 0.5s; /* 平滑过渡 */
+}
+
+/* 鼠标hover时涟漪动画 */
+button[type="submit"]:hover::after {
+    transform: translate(-50%, -50%) scale(3); /* 放大 */
+    opacity: 0; /* 渐隐 */
+}
+button, .btn-main {
+    display: inline-block; /* 行内块 */
+    margin: 10px 10px; /* 外边距 */
+    padding: 10px 20px; /* 内边距 */
+    background: linear-gradient(90deg, #2a5298, #1e90ff); /* 渐变切换 */
+    box-shadow: 0 0 15px rgba(30,144,255,0.5); /* 光晕 */
+    font-size: 20px;
+    color: white; /* 字体颜色 */
+    border: none; /* 去掉边框 */
+    border-radius: 15px; /* 圆角按钮 */
+    cursor: pointer; /* 鼠标悬停指针 */
+    text-decoration: none; /* 去掉下划线 */
+    transition: 0.3s; /* 动画过渡 */
+}
+
+.btn-main + .btn-main {
+    margin-left: 100px; /* 当.btn-main后面紧跟着另一个.btn-main时，增加上边距 */
+}
+
+button:hover, .btn-main:hover {
+    background: #488de3; /* 悬停变色 */
+}
+
+
+/* ========== 特性展示 ========== */
+.features {
+    display: flex; /* 弹性布局 */
+    justify-content: space-around; /* 平均分布 */
+    margin-top: 30px; /* 上边距 */
+}
+
+.feature {
+    text-align: center; /* 让图标与文字都居中显示 */
+}
+
+.feature i {
+    font-size: 30px; /* 设置图标大小为 30px */
+    margin-bottom: 5px; /* 图标与文字之间留 5px 的间距 */
+    display: block; /* 强制图标独占一行 */
+}
+
+.feature p {
+    font-size: 16px; /* 设置文字大小为 16px（可根据需要调整） */
+    margin: 0; /* 去掉段落默认外边距，使布局更紧凑 */
+}
+
+/* ========== 小屏适配 ========== */
+@media(max-width: 500px){
+    .form-card {
+        width: 90%; /* 自适应宽度 */
+        padding: 30px; /* 缩小内边距 */
+    }
+
+    .features {
+        flex-direction: column; /* 垂直排列 */
+        gap: 15px; /* 间距 */
+    }
+}

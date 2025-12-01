@@ -1,0 +1,229 @@
+/* 消费者中心样式表 */
+
+/* 全局样式重置 */
+* {
+    margin: 0; /* 清除默认外边距 */
+    padding: 0; /* 清除默认内边距 */
+    box-sizing: border-box; /* 使用边框盒模型 */
+}
+
+/* 页面主体样式 */
+
+/* 消除默认 margin/padding */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 背景设置 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('consumer.png') no-repeat center center;
+    background-size: cover;       /* 背景图片覆盖整个页面 */
+    background-color: #333;       /* 备用背景色 */
+    line-height: 1.6;
+    min-height: 100vh;            /* 最小高度为视口高度 */
+
+    /* Flex 居中内容 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 可选：内边距 */
+    padding: 0;
+}
+
+/* 如果有文字，可以调暗背景让文字更清晰 */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4); /* 半透明黑色叠加层 */
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1; /* 内容在叠加层之上 */
+}
+
+
+/* 主容器样式 */
+.container {
+    width: 100%; /* 宽度100% */
+    max-width: 1500px; /* 最大宽度限制 */
+    border-radius: 16px; /* 圆角边框 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+    overflow: hidden; /* 隐藏溢出内容 */
+}
+
+/* 头部区域样式 */
+.header {
+    color: white; /* 白色文字 */
+    padding: 40px 30px; /* 内边距 */
+    text-align: center; /* 文字居中 */
+}
+
+/* 主标题样式 */
+.title {
+    font-size: 2.5rem; /* 字体大小 */
+    margin-bottom: 10px; /* 底部外边距 */
+    font-weight: 700; /* 字体粗细 */
+    color: rgba(234, 216, 21, 0.94);
+}
+
+/* 副标题样式 */
+.subtitle {
+    font-size: 1.1rem; /* 字体大小 */
+    opacity: 0.9; /* 透明度 */
+    font-weight: 300; /* 字体粗细 */
+    color: rgba(175, 220, 51, 0.94);
+}
+
+/* 主要内容区域样式 */
+.main-content {
+    display: grid; /* 使用网格布局 */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 自适应列 */
+    gap: 25px; /* 网格间距 */
+    padding: 40px 30px; /* 内边距 */
+}
+
+/* 卡片样式 */
+.card {
+    background: #ffffff; /* 背景颜色 */
+    border-radius: 12px; /* 圆角边框 */
+    padding: 30px 25px; /* 内边距 */
+    text-align: center; /* 文字居中 */
+    transition: all 0.3s ease; /* 过渡动画 */
+    border: 1px solid #e9ecef; /* 边框 */
+    display: flex; /* 使用弹性布局 */
+    flex-direction: column; /* 垂直排列 */
+    height: 100%; /* 高度100% */
+}
+
+/* 卡片悬停效果 */
+.card:hover {
+    transform: translateY(-5px); /* 上移效果 */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+    border-color: #3498db; /* 边框颜色 */
+}
+
+/* 卡片图标样式 */
+.card-icon {
+    font-size: 3rem; /* 图标大小 */
+    margin-bottom: 20px; /* 底部外边距 */
+}
+
+/* 卡片标题样式 */
+.card-title {
+    font-size: 1.4rem; /* 字体大小 */
+    margin-bottom: 15px; /* 底部外边距 */
+    color: #2c3e50; /* 文字颜色 */
+}
+
+/* 卡片描述样式 */
+.card-description {
+    color: #6c757d; /* 文字颜色 */
+    margin-bottom: 20px; /* 底部外边距 */
+    flex-grow: 1; /* 允许元素增长 */
+}
+
+/* 卡片链接样式 */
+.card-link {
+    display: inline-block; /* 行内块元素 */
+    background: #3498db; /* 背景颜色 */
+    color: white; /* 文字颜色 */
+    padding: 12px 25px; /* 内边距 */
+    border-radius: 6px; /* 圆角边框 */
+    text-decoration: none; /* 去除下划线 */
+    font-weight: 500; /* 字体粗细 */
+    transition: all 0.3s ease; /* 过渡动画 */
+    margin-top: auto; /* 顶部自动外边距 */
+}
+
+/* 卡片链接悬停效果 */
+.card-link:hover {
+    background: #2980b9; /* 背景颜色变化 */
+    transform: translateY(-2px); /* 上移效果 */
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3); /* 阴影效果 */
+}
+
+/* 底部区域样式 */
+.footer {
+    /*background: #2c3e50; /* 背景颜色 */
+    color: white; /* 文字颜色 */
+    padding: 25px 30px; /* 内边距 */
+    display: flex; /* 使用弹性布局 */
+    justify-content: space-between; /* 两端对齐 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 返回按钮样式 */
+.back-button {
+    background: #e74c3c; /* 背景颜色 */
+    color: white; /* 文字颜色 */
+    padding: 12px 25px; /* 内边距 */
+    border-radius: 6px; /* 圆角边框 */
+    text-decoration: none; /* 去除下划线 */
+    font-weight: 500; /* 字体粗细 */
+    transition: all 0.3s ease; /* 过渡动画 */
+}
+
+/* 返回按钮悬停效果 */
+.back-button:hover {
+    background: #c0392b; /* 背景颜色变化 */
+    transform: translateY(-2px); /* 上移效果 */
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3); /* 阴影效果 */
+}
+
+/* 响应式设计 - 平板设备 */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 调整网格列 */
+        gap: 20px; /* 调整间距 */
+        padding: 30px 20px; /* 调整内边距 */
+    }
+
+    .header {
+        padding: 30px 20px; /* 调整内边距 */
+    }
+
+    .title {
+        font-size: 2rem; /* 调整字体大小 */
+    }
+
+    .footer {
+        flex-direction: column; /* 垂直排列 */
+        gap: 20px; /* 间距 */
+        text-align: center; /* 文字居中 */
+    }
+}
+
+/* 响应式设计 - 手机设备 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px; /* 调整内边距 */
+    }
+
+    .main-content {
+        grid-template-columns: 1fr; /* 单列布局 */
+        gap: 15px; /* 调整间距 */
+        padding: 20px 15px; /* 调整内边距 */
+    }
+
+    .header {
+        padding: 25px 15px; /* 调整内边距 */
+    }
+
+    .title {
+        font-size: 1.8rem; /* 调整字体大小 */
+    }
+
+    .card {
+        padding: 20px 15px; /* 调整内边距 */
+    }
+}

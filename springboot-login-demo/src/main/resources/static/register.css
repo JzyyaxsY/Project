@@ -1,0 +1,338 @@
+/* Global page styles - Minimal Dark Theme */
+body {
+    font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #2d2d2d 100%);
+    min-height: 100vh; /* 修改：允许内容超出时滚动 */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 修改：改为顶部对齐，允许滚动 */
+    margin: 0;
+    padding: 40px 20px; /* 修改：增加上下内边距，为滚动留出空间 */
+    position: relative;
+    overflow: auto; /* 修改：改为auto，允许滚动 */
+}
+
+/* Geometric background pattern */
+body::before {
+    content: '';
+    position: fixed; /* 修改：改为fixed，背景固定不滚动 */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+            radial-gradient(circle at 15% 50%, rgba(74, 74, 240, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 85% 80%, rgba(240, 74, 74, 0.1) 0%, transparent 50%),
+            linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.03) 50%, transparent 52%);
+    background-size: 400% 400%, 300% 300%, 60px 60px;
+    animation: geometricShift 20s ease-in-out infinite;
+    z-index: -1; /* 添加：确保背景在底层 */
+}
+
+@keyframes geometricShift {
+    0%, 100% { background-position: 0% 0%, 100% 100%, 0 0; }
+    50% { background-position: 100% 100%, 0% 0%, 30px 30px; }
+}
+
+/* Register container - Neumorphism Style */
+.register-container {
+    background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+    padding: 50px 45px;
+    border-radius: 20px;
+    box-shadow:
+            20px 20px 60px rgba(0, 0, 0, 0.5),
+            -20px -20px 60px rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 420px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    margin: 40px 0; /* 添加：上下外边距，为滚动留出空间 */
+}
+
+.register-container:hover {
+    transform: translateY(-5px);
+    box-shadow:
+            25px 25px 70px rgba(0, 0, 0, 0.6),
+            -25px -25px 70px rgba(255, 255, 255, 0.08);
+}
+
+/* Accent border effect */
+.register-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Title styles */
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 700;
+    font-size: 36px;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    position: relative;
+}
+
+/* Input group */
+.input-group {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+label {
+    margin: 0 0 10px 8px;
+    font-size: 13px;
+    color: #b0b0b0;
+    font-weight: 600;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #404040;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #2a2a2a;
+    color: #ffffff;
+    box-sizing: border-box;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+input::placeholder {
+    color: #666;
+    font-weight: 400;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4ecdc4;
+    background: #333333;
+    box-shadow:
+            0 0 0 3px rgba(78, 205, 196, 0.1),
+            inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+/* Submit button - Modern Gradient */
+button {
+    margin-top: 30px;
+    padding: 16px 50px 16px 20px; /* 修改：增加右侧内边距，为箭头留出空间 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: visible; /* 修改：改为visible，允许箭头完全显示 */
+    letter-spacing: 0.5px;
+    width: 100%; /* 添加：确保按钮宽度一致 */
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+            0 8px 25px rgba(102, 126, 234, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Button icon */
+button::after {
+    content: '→';
+    position: absolute;
+    right: 20px; /* 修改：调整位置，确保完全可见 */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    transition: all 0.3s ease;
+    opacity: 1; /* 添加：确保箭头始终可见 */
+}
+
+button:hover::after {
+    transform: translateY(-50%) translateX(5px); /* 修改：增加移动距离，效果更明显 */
+}
+
+/* Login link */
+.login-link {
+    text-align: center;
+    margin-top: 30px;
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.login-link a {
+    color: #4ecdc4;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+.login-link a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #4ecdc4;
+    transition: width 0.3s ease;
+}
+
+.login-link a:hover::after {
+    width: 100%;
+}
+
+.login-link a:hover {
+    color: #ff6b6b;
+}
+
+/* Success message animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.register-container {
+    animation: slideIn 0.6s ease-out;
+}
+
+/* Floating elements */
+.floating {
+    position: fixed; /* 修改：改为fixed，浮动元素不随页面滚动 */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+    z-index: -1; /* 添加：确保在背景层 */
+}
+
+.floating:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating:nth-child(2) {
+    width: 60px;
+    height: 60px;
+    top: 60%;
+    right: 10%;
+    animation-delay: -2s;
+}
+
+.floating:nth-child(3) {
+    width: 40px;
+    height: 40px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .register-container {
+        width: 100%;
+        padding: 40px 30px;
+        margin: 20px;
+        border-radius: 16px;
+    }
+
+    body {
+        padding: 20px 15px; /* 修改：调整移动端内边距 */
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    input {
+        padding: 14px 16px;
+    }
+
+    button {
+        padding: 14px 45px 14px 16px; /* 修改：移动端按钮内边距 */
+    }
+
+    button::after {
+        right: 16px; /* 修改：移动端箭头位置 */
+    }
+}
+
+/* Loading state */
+button.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+button.loading::after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    100% { transform: translateY(-50%) rotate(360deg); }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Companies</title>
+    <link rel="stylesheet" th:href="@{/company-my.css}">
+</head>
+<body>
+
+<h2>My Registered Companies</h2>
+<!-- 公司表格 -->
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Legal Person</th>
+        <th>Account</th>
+        <th>Product Types</th>
+    </tr>
+    <tr th:each="company : ${companies}">
+        <td th:text="${company.name}"></td>
+        <td th:text="${company.legalPerson}"></td>
+        <td th:text="${company.account}"></td>
+        <td>
+            <!-- 原始 Type -->
+            <span class="type-line" th:text="${company.type}"></span>
+            <!-- 新增类型，每个类型换行 -->
+            <span class="type-line" th:each="t : ${company.newTypes}" th:text="${t}"></span>
+        </td>
+    </tr>
+</table>
+
+<!-- 新增 Product Type 表单 -->
+<form th:action="@{/company/add-type}" method="post">
+    <label for="companyId">Select Company:</label>
+    <select name="companyId" id="companyId" required>
+        <option th:each="company : ${companies}"
+                th:value="${company.id}"
+                th:text="${company.name}"></option>
+    </select>
+
+    <label for="newType">New Product Type:</label>
+    <input type="text" id="newType" name="newType" placeholder="Enter new type" required>
+
+    <button type="submit">Add Type</button>
+</form>
+
+<br>
+
+
+
+<br>
+<a th:href="@{/company}">Back</a>
+
+</body>
+</html>

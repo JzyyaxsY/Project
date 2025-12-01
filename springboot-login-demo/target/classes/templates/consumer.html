@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer Center</title>
+    <!-- 链接外部CSS样式表 -->
+    <link rel="stylesheet" th:href="@{/consumer.css}">
+</head>
+<body>
+<!-- 页面主容器 -->
+<div class="container">
+    <!-- 页面标题区域 -->
+    <header class="header">
+        <h1 class="title">Consumer Center</h1>
+        <p class="subtitle">We provide you with comprehensive consumer services and support.</p>
+    </header>
+
+    <!-- 功能卡片区域 -->
+    <main class="main-content">
+        <!-- 反馈需求卡片 -->
+        <div class="card">
+            <div class="card-icon">📝</div>
+            <h2 class="card-title">Feedback on your needs</h2>
+            <p class="card-description">Tell us your thoughts and suggestions</p>
+            <a href="/feedback" class="card-link">Immediate feedback</a>
+        </div>
+
+        <!-- 公司查询卡片 -->
+        <div class="card">
+            <div class="card-icon">🔍</div>
+            <h2 class="card-title">Search for registered companies</h2>
+            <p class="card-description">Search registered company information to obtain reliable business data.</p>
+            <a href="/company/list" class="card-link">Start query</a>
+        </div>
+    </main>
+
+    <!-- 底部导航区域 -->
+    <footer class="footer">
+        <a href="/welcome" class="back-button">Return to homepage</a>
+
+    </footer>
+</div>
+</body>
+</html>

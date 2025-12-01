@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Company List</title>
+    <link rel="stylesheet" th:href="@{/company-list.css}">
+    <style>
+        .type-line {
+            display: block; /* 每个类型独立一行 */
+        }
+    </style>
+</head>
+<body>
+
+<h2>Registered Companies</h2>
+
+<!-- 搜索表单 -->
+<form th:action="@{/company/list}" method="get">
+    <input type="text" name="keyword" placeholder="Search by company name..."
+           th:value="${keyword}">
+    <button type="submit">Search</button>
+</form>
+
+<!-- 公司列表表格 -->
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Company Name</th>
+        <th>Product Type</th>
+    </tr>
+
+    <tr th:each="company : ${companies}">
+        <td th:text="${company.name}"></td>
+
+        <td>
+            <!-- 原类型 -->
+            <span class="type-line" th:text="${company.type}"></span>
+            <!-- 新增类型 -->
+            <span class="type-line" th:each="t : ${company.newTypes}" th:text="${t}"></span>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/consumer}">Back</a>
+
+</body>
+</html>

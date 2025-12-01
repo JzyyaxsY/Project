@@ -1,0 +1,59 @@
+<!DOCTYPE html> <!-- 声明 HTML5 文档类型 -->
+<html xmlns:th="http://www.thymeleaf.org"> <!-- HTML 根元素，使用 Thymeleaf 命名空间 -->
+<head>
+    <meta charset="UTF-8"> <!-- 设置字符编码为 UTF-8 -->
+    <title>Successful Registration!</title> <!-- 页面标题 -->
+    <link rel="stylesheet" href="company-success.css"> <!-- 引入外部 CSS 文件 -->
+</head>
+<body> <!-- 页面主体开始 -->
+
+<!-- 页面整体容器 -->
+<div class="success-wrapper fade-bg"> <!-- 整个成功页面的外层容器，可用于居中和背景效果 -->
+
+    <!-- 成功卡片容器 -->
+    <div class="success-card fade-in"> <!-- 成功提示卡片容器，带有淡入动画 -->
+
+        <!-- 团队Logo插画：三个小人 -->
+        <div class="team-illustration"> <!-- 小人插画容器 -->
+            <div class="person person-1"> <!-- 第一个小人 -->
+                <div class="person-head"></div> <!-- 小人头部 -->
+                <div class="person-body"></div> <!-- 小人身体 -->
+            </div>
+            <div class="person person-2"> <!-- 第二个小人 -->
+                <div class="person-head"></div> <!-- 小人头部 -->
+                <div class="person-body"></div> <!-- 小人身体 -->
+            </div>
+            <div class="person person-3"> <!-- 第三个小人 -->
+                <div class="person-head"></div> <!-- 小人头部 -->
+                <div class="person-body"></div> <!-- 小人身体 -->
+            </div>
+            <!-- 连接线 -->
+            <div class="connection-line"></div> <!-- 三个小人之间的连接线 -->
+        </div>
+
+        <!-- 成功图标 -->
+        <div class="success-icon"> <!-- 圆形成功图标容器 -->
+            <svg viewBox="0 0 24 24"> <!-- SVG 矢量图标 -->
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/> <!-- 勾选图形路径 -->
+            </svg>
+        </div>
+
+        <!-- 主标题 -->
+        <h2>Registration successful!</h2> <!-- 页面主标题 -->
+
+        <!-- 信息提示 -->
+        <div class="message"> <!-- 成功提示信息容器 -->
+            Congratulations on your successful registration! You can now start using our services! <!-- 提示文字 -->
+        </div>
+
+        <!-- 按钮区域 -->
+        <div class="button-container"> <!-- 按钮容器 -->
+            <a href="/welcome" class="btn btn-primary">Return to homepage</a> <!-- 主按钮：返回首页 -->
+        </div>
+
+    </div> <!-- 成功卡片容器结束 -->
+
+</div> <!-- 页面整体容器结束 -->
+
+</body> <!-- 页面主体结束 -->
+</html> <!-- HTML 文档结束 -->

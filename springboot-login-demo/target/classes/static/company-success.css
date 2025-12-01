@@ -1,0 +1,218 @@
+/* ================== 全局重置 ================== */
+* {
+    margin: 0; /* 清除默认外边距 */
+    padding: 0; /* 清除默认内边距 */
+    box-sizing: border-box; /* 使用 border-box 盒模型，方便控制宽高 */
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; /* 设置全局字体 */
+}
+
+/* ================== 页面背景 ================== */
+body {
+    background: url('company-success.jpg') no-repeat center center;
+    background-size: cover; /* 背景图片覆盖整个页面，保持比例不变 */
+    min-height: 100vh; /* 高度填满整个视口 */
+    display: flex; /* 使用 flex 布局 */
+    flex-direction: column; /* 垂直排列内容 */
+    align-items: center; /* 水平居中 */
+    justify-content: center; /* 垂直居中 */
+    padding: 20px; /* 内边距 */
+    position: relative; /* 相对定位，方便伪元素绝对定位 */
+    overflow-x: hidden; /* 隐藏水平滚动条 */
+}
+
+/* 背景动画 */
+body::before {
+    content: ''; /* 生成空内容 */
+    position: absolute; /* 绝对定位覆盖整个 body */
+    top: 0; left: 0; right: 0; bottom: 0; /* 覆盖四个方向 */
+    background: /* 多个径向渐变叠加形成光斑效果 */
+            radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(120,219,255,0.2) 0%, transparent 50%);
+}
+
+
+/* ================== 成功卡片 ================== */
+.success-card {
+    background: rgba(255,255,255,0.95); /* 半透明白色背景 */
+    backdrop-filter: blur(20px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(20px); /* Safari 浏览器兼容 */
+    border-radius: 24px; /* 圆角 */
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), /* 外阴影 */
+    inset 0 1px 0 rgba(255,255,255,0.5), /* 内阴影高光 */
+    0 0 0 1px rgba(255,255,255,0.1); /* 外边框半透明 */
+    padding: 50px 40px; /* 内边距 */
+    max-width: 680px; /* 最大宽度 */
+    width: 100%; /* 自适应宽度 */
+    text-align: center; /* 内容居中 */
+    position: relative; /* 相对定位 */
+    overflow: hidden; /* 超出部分隐藏 */
+    border: 1px solid rgba(255,255,255,0.2); /* 半透明边框 */
+}
+
+/* ================== 团队Logo插画 ================== */
+.team-illustration {
+    margin: 0 auto 35px; /* 上下左右间距，底部间距35px */
+    position: relative; /* 相对定位，用于小人和连接线 */
+    height: 180px; /* 高度 */
+    display: flex; /* 使用 flex 布局 */
+    justify-content: center; /* 水平居中小人 */
+    align-items: flex-end; /* 垂直底部对齐 */
+}
+
+/* ================== 小人样式 ================== */
+.person {
+    width: 85px; /* 小人宽度 */
+    height: 120px; /* 小人高度 */
+    position: relative; /* 相对定位 */
+    margin: 0 15px; /* 左右间距 */
+    animation: float 4s ease-in-out infinite; /* 浮动动画 */
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15)); /* 阴影效果 */
+}
+.person-head {
+    width: 50px; /* 头部宽度 */
+    height: 50px; /* 头部高度 */
+    background: linear-gradient(135deg, currentColor, rgba(255,255,255,0.8)); /* 头部渐变 */
+    border-radius: 50%; /* 圆形 */
+    margin: 0 auto 8px; /* 居中并底部间距 */
+    border: 2px solid rgba(255,255,255,0.8); /* 边框 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* 阴影 */
+}
+.person-body {
+    width: 60px; /* 身体宽度 */
+    height: 70px; /* 身体高度 */
+    background: linear-gradient(to bottom, currentColor, rgba(255,255,255,0.3)); /* 身体渐变 */
+    border-radius: 30px 30px 15px 15px; /* 圆角，底部略小 */
+    margin: 0 auto; /* 居中 */
+    border: 2px solid rgba(255,255,255,0.8); /* 边框 */
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1); /* 阴影 */
+}
+
+/* 小人颜色与动画延迟 */
+.person-1 { animation-delay: 0s; color: #10b981; } /* 绿色 */
+.person-2 { animation-delay: 0.7s; color: #3b82f6; } /* 蓝色 */
+.person-3 { animation-delay: 1.4s; color: #8b5cf6; } /* 紫色 */
+
+/* ================== 连接线 ================== */
+.connection-line {
+    position: absolute; /* 绝对定位 */
+    top: 75px; /* 顶部位置 */
+    height: 4px; /* 高度 */
+    width: 220px; /* 宽度 */
+    background: linear-gradient(90deg, rgba(16,185,129,0.6), rgba(59,130,246,0.6), rgba(139,92,246,0.6)); /* 渐变颜色 */
+    border-radius: 2px; /* 圆角 */
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); /* 阴影 */
+    z-index: 1; /* 层级 */
+}
+
+/* ================== 成功图标 ================== */
+.success-icon {
+    width: 100px; /* 宽度 */
+    height: 100px; /* 高度 */
+    background: linear-gradient(135deg, #10b981, #34d399); /* 渐变背景 */
+    border-radius: 50%; /* 圆形 */
+    display: flex; /* flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    margin: 0 auto 25px; /* 居中并底部间距 */
+    animation: pulseSuccess 2.5s ease-in-out infinite; /* 脉冲动画 */
+    box-shadow: 0 10px 25px rgba(16,185,129,0.3), inset 0 2px 8px rgba(255,255,255,0.4); /* 阴影 */
+    border: 3px solid rgba(255,255,255,0.8); /* 边框 */
+}
+.success-icon svg {
+    width: 50px; /* SVG 宽度 */
+    height: 50px; /* SVG 高度 */
+    fill: white; /* 填充白色 */
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); /* 阴影效果 */
+}
+
+/* ================== 主标题和消息 ================== */
+h2 {
+    font-size: 2.5rem; /* 主标题字体大小 */
+    font-weight: 700; /* 加粗 */
+    background: linear-gradient(135deg, #1f2937, #4b5563); /* 文字渐变背景 */
+    -webkit-background-clip: text; /* 文字裁剪背景（Webkit） */
+    background-clip: text; /* 文字裁剪背景 */
+    -webkit-text-fill-color: transparent; /* 文字透明填充（Webkit） */
+    margin-bottom: 12px; /* 底部间距 */
+    text-shadow: 0 4px 8px rgba(0,0,0,0.05); /* 文字阴影 */
+}
+.message {
+    font-size: 1.15rem; /* 字体大小 */
+    color: #6b7280; /* 文字颜色 */
+    margin-bottom: 35px; /* 底部间距 */
+    max-width: 85%; /* 最大宽度 */
+    margin-left:auto; /* 左右居中 */
+    margin-right:auto;
+    line-height:1.7; /* 行高 */
+    text-shadow:0 1px 2px rgba(0,0,0,0.05); /* 文字阴影 */
+}
+
+/* ================== 按钮样式 ================== */
+.button-container {
+    display:flex; /* flex 布局 */
+    flex-direction:column; /* 垂直排列按钮 */
+    gap:18px; /* 按钮间距 */
+    margin-top:35px; /* 上间距 */
+}
+.btn {
+    display:inline-block; /* 内联块元素 */
+    padding:16px 32px; /* 内边距 */
+    border-radius:14px; /* 圆角 */
+    font-weight:600; /* 字体加粗 */
+    font-size:1.15rem; /* 字体大小 */
+    text-decoration:none; /* 去掉下划线 */
+    text-align:center; /* 文字居中 */
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1); /* 过渡动画 */
+    cursor:pointer; /* 鼠标手型 */
+    border:none; /* 去掉边框 */
+    position:relative; /* 相对定位 */
+    overflow:hidden; /* 内容溢出隐藏 */
+}
+.btn-primary {
+    background: linear-gradient(135deg,#10b981,#059669); /* 渐变背景 */
+    color:white; /* 字体颜色 */
+    box-shadow:0 8px 20px rgba(16,185,129,0.4), inset 0 1px 0 rgba(255,255,255,0.3); /* 阴影 */
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg,#059669,#047857); /* 悬停渐变 */
+    transform: translateY(-4px) scale(1.02); /* 悬停动画 */
+    box-shadow:0 12px 25px rgba(16,185,129,0.5), inset 0 1px 0 rgba(255,255,255,0.4); /* 悬停阴影 */
+}
+.btn-secondary {
+    background: transparent; /* 背景透明 */
+    color:#3b82f6; /* 文字颜色 */
+    border:2px solid; /* 边框 */
+    border-image: linear-gradient(135deg,#3b82f6,#8b5cf6) 1; /* 渐变边框 */
+    box-shadow:0 4px 15px rgba(59,130,246,0.15); /* 阴影 */
+}
+.btn-secondary:hover {
+    background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1)); /* 悬停背景 */
+    transform: translateY(-4px) scale(1.02); /* 悬停动画 */
+    box-shadow:0 8px 20px rgba(59,130,246,0.25); /* 悬停阴影 */
+}
+
+/* ================== 动画 ================== */
+@keyframes float {
+    0%,100%{transform:translateY(0) rotate(0);} /* 初始和结束位置 */
+    33%{transform:translateY(-12px) rotate(1deg);} /* 上浮 */
+    66%{transform:translateY(-8px) rotate(-1deg);} /* 中间位置 */
+}
+@keyframes pulseSuccess {
+    0%,100%{transform:scale(1);box-shadow:0 10px 25px rgba(16,185,129,0.3), inset 0 2px 8px rgba(255,255,255,0.4);} /* 初始和结束 */
+    50%{transform:scale(1.05);box-shadow:0 15px 30px rgba(16,185,129,0.4), inset 0 2px 8px rgba(255,255,255,0.5);} /* 中间放大 */
+}
+@keyframes backgroundShift {
+    0%,100%{transform:translate(0,0) scale(1);} /* 初始和结束 */
+    33%{transform:translate(20px,-10px) scale(1.05);} /* 中间偏移 */
+    66%{transform:translate(-15px,15px) scale(1.03);} /* 中间偏移 */
+}
+@keyframes shimmer {
+    0%{left:-100%;} /* 初始位置 */
+    50%{left:100%;} /* 中间位置 */
+    100%{left:100%;} /* 结束位置 */
+}
+@keyframes fadeIn {
+    from{opacity:0;transform:translateY(30px) scale(0.95);} /* 初始淡入 */
+    to{opacity:1;transform:translateY(0) scale(1);} /* 结束淡入 */
+}

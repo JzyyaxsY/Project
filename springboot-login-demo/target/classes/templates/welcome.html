@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+    <link rel="stylesheet" th:href="@{/welcome.css}">
+</head>
+<body>
+<div class="welcome-title">Welcome!</div>
+
+<div class="entry-row">
+        <div class="entry-box" id="business">
+            <span><a th:href="@{/company}" style="text-decoration: none;">Business Entry</a></span>
+        </div>
+        <div class="entry-box" id="consumer">
+            <span>
+                <a th:href="@{/consumer}" style="text-decoration: none;">Consumer Entry</a>
+            </span>
+        </div>
+</div>
+
+<div class="logout-row">
+    <a th:href="@{/login}" class="logout-btn">Logout</a>
+</div>
+</body>
+</html>

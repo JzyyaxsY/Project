@@ -1,0 +1,361 @@
+/* 反馈页面样式 - 现代简约风格 */
+
+/* 基础重置 */
+* {
+    margin: 0; /* 清除所有元素的默认外边距 */
+    padding: 0; /* 清除所有元素的默认内边距 */
+    box-sizing: border-box; /* 让元素的宽高包含内边距和边框 */
+}
+
+/* 页面主体样式 */
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; /* 设置页面字体 */
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); /* 页面背景渐变色 */
+    color: #1e293b; /* 默认文字颜色 */
+    line-height: 1.6; /* 行高，提升可读性 */
+    min-height: 100vh; /* 页面最小高度为视口高度 */
+    display: flex; /* 使用 flex 布局 */
+    align-items: center; /* 垂直居中内容 */
+    justify-content: center; /* 水平居中内容 */
+    padding: 20px; /* 页面内边距 */
+    position: relative; /* 相对定位，为绝对定位元素提供参考 */
+    overflow-x: hidden; /* 防止水平滚动条 */
+}
+
+/* 背景装饰形状 */
+.bg-shapes {
+    position: fixed; /* 固定位置，不随滚动移动 */
+    top: 0; /* 顶部对齐 */
+    left: 0; /* 左侧对齐 */
+    width: 100%; /* 宽度占满页面 */
+    height: 100%; /* 高度占满页面 */
+    pointer-events: none; /* 背景形状不可点击 */
+    z-index: -1; /* 放在内容下方 */
+}
+
+/* 单个背景形状 */
+.shape {
+    position: absolute; /* 绝对定位 */
+    border-radius: 50%; /* 圆形形状 */
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6); /* 渐变背景色 */
+    opacity: 0.05; /* 透明度很低，作为装饰 */
+}
+
+/* 背景形状1 */
+.shape-1 {
+    width: 300px; /* 宽度 */
+    height: 300px; /* 高度 */
+    top: -150px; /* 向上偏移 */
+    right: -150px; /* 向右偏移 */
+}
+
+/* 背景形状2 */
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 100px; /* 底部偏移 */
+    left: -100px; /* 左侧偏移 */
+}
+
+/* 背景形状3 */
+.shape-3 {
+    width: 150px;
+    height: 150px;
+    bottom: -75px; /* 底部偏移 */
+    right: 20%; /* 右侧偏移百分比 */
+}
+
+/* 主容器布局 */
+.main-container {
+    width: 100%; /* 占满父元素宽度 */
+    max-width: 1200px; /* 最大宽度 */
+    background: white; /* 背景颜色 */
+    border-radius: 24px; /* 圆角 */
+    box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.05), /* 主阴影 */
+            0 1px 3px rgba(0, 0, 0, 0.1); /* 细微阴影 */
+    display: grid; /* 使用网格布局 */
+    grid-template-columns: 1fr 1.2fr; /* 左右两列比例 */
+    min-height: 700px; /* 容器最小高度 */
+    overflow: hidden; /* 隐藏溢出内容 */
+    position: relative; /* 相对定位 */
+}
+
+/* 左侧装饰区域 */
+.decorative-side {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); /* 背景渐变色 */
+    color: white; /* 文字颜色白色 */
+    padding: 60px 40px; /* 内边距 */
+    display: flex; /* 使用 flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    position: relative; /* 相对定位 */
+    overflow: hidden; /* 隐藏溢出内容 */
+}
+
+/* 左侧装饰的网格背景 */
+.decorative-side::before {
+    content: ''; /* 生成伪元素 */
+    position: absolute; /* 绝对定位 */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>'); /* SVG 网格背景 */
+    opacity: 0.3; /* 半透明 */
+}
+
+/* 左侧内容容器 */
+.decor-content {
+    text-align: center; /* 居中文本 */
+    position: relative; /* 相对定位 */
+    z-index: 2; /* 确保在伪元素之上 */
+}
+
+/* 左侧图标容器 */
+.icon-wrapper {
+    width: 80px; /* 宽度 */
+    height: 80px; /* 高度 */
+    background: rgba(255, 255, 255, 0.1); /* 半透明背景 */
+    border-radius: 20px; /* 圆角 */
+    display: flex; /* flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    margin: 0 auto 30px; /* 居中并底部间距 */
+    backdrop-filter: blur(10px); /* 背景模糊 */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* 边框 */
+}
+
+/* 图标内 SVG 颜色 */
+.icon-wrapper svg {
+    color: white; /* 白色 */
+}
+
+/* 左侧标题 */
+.decor-content h1 {
+    font-size: 2.5rem; /* 字体大小 */
+    font-weight: 700; /* 粗体 */
+    margin-bottom: 16px; /* 底部间距 */
+    line-height: 1.2; /* 行高 */
+}
+
+/* 左侧描述文字 */
+.decor-content p {
+    font-size: 1.1rem; /* 字体大小 */
+    opacity: 0.9; /* 半透明 */
+    font-weight: 300; /* 细字体 */
+}
+
+/* 右侧表单区域 */
+.form-side {
+    padding: 60px 50px; /* 内边距 */
+    display: flex; /* flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+}
+
+/* 表单包装容器 */
+.form-wrapper {
+    width: 100%; /* 占满父容器 */
+    max-width: 400px; /* 最大宽度 */
+}
+
+/* 表单头部 */
+.form-header {
+    text-align: center; /* 文本居中 */
+    margin-bottom: 40px; /* 底部间距 */
+}
+
+.form-header h2 {
+    font-size: 2rem; /* 字体大小 */
+    font-weight: 700; /* 粗体 */
+    color: #1e293b; /* 字体颜色 */
+    margin-bottom: 8px; /* 底部间距 */
+}
+
+.form-header p {
+    color: #64748b; /* 描述文字颜色 */
+    font-size: 1rem; /* 字体大小 */
+}
+
+/* 输入组样式 */
+.input-group {
+    margin-bottom: 24px; /* 底部间距 */
+}
+
+.input-group label {
+    display: block; /* 块级元素 */
+    font-size: 0.9rem; /* 字体大小 */
+    font-weight: 600; /* 半粗体 */
+    color: #374151; /* 标签颜色 */
+    margin-bottom: 8px; /* 底部间距 */
+}
+
+.input-wrapper,
+.textarea-wrapper {
+    position: relative; /* 相对定位，为内部图标定位提供参考 */
+}
+
+/* 输入框和多行文本框样式 */
+.input-wrapper input,
+.textarea-wrapper textarea {
+    width: 100%; /* 占满父容器宽度 */
+    padding: 16px 48px 16px 16px; /* 内边距，右侧留出图标空间 */
+    border: 2px solid #e5e7eb; /* 边框 */
+    border-radius: 12px; /* 圆角 */
+    font-size: 1rem; /* 字体大小 */
+    transition: all 0.3s ease; /* 动画过渡效果 */
+    background: #fafafa; /* 背景颜色 */
+    font-family: inherit; /* 继承字体 */
+}
+
+/* 多行文本框额外设置 */
+.textarea-wrapper textarea {
+    resize: vertical; /* 允许垂直调整高度 */
+    min-height: 120px; /* 最小高度 */
+    padding-right: 48px; /* 右侧留出图标空间 */
+}
+
+/* 输入框聚焦状态 */
+.input-wrapper input:focus,
+.textarea-wrapper textarea:focus {
+    outline: none; /* 去掉默认轮廓 */
+    border-color: #3b82f6; /* 聚焦边框颜色 */
+    background: white; /* 聚焦背景 */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); /* 边框光晕效果 */
+}
+
+/* 输入框图标 */
+.input-icon {
+    position: absolute; /* 绝对定位 */
+    right: 16px; /* 右侧距离 */
+    top: 50%; /* 垂直居中 */
+    transform: translateY(-50%); /* 精确居中 */
+    font-size: 1.2rem; /* 图标大小 */
+    color: #9ca3af; /* 图标颜色 */
+    pointer-events: none; /* 不可点击 */
+}
+
+.textarea-wrapper .input-icon {
+    top: 20px; /* 调整多行文本图标位置 */
+    transform: none;
+}
+
+/* 提交按钮 */
+.submit-btn {
+    width: 100%; /* 占满父容器 */
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); /* 渐变背景 */
+    color: white; /* 字体颜色 */
+    border: none; /* 去掉边框 */
+    padding: 18px 24px; /* 内边距 */
+    border-radius: 12px; /* 圆角 */
+    font-size: 1.1rem; /* 字体大小 */
+    font-weight: 600; /* 半粗体 */
+    cursor: pointer; /* 鼠标样式 */
+    transition: all 0.3s ease; /* 动画过渡 */
+    display: flex; /* flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    gap: 8px; /* 图标和文字间距 */
+    margin-top: 8px; /* 顶部间距 */
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px); /* 悬停时上移 */
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3); /* 阴影效果 */
+}
+
+.submit-btn:active {
+    transform: translateY(0); /* 点击恢复原位 */
+}
+
+.btn-icon {
+    transition: transform 0.3s ease; /* 图标动画 */
+}
+
+.submit-btn:hover .btn-icon {
+    transform: translateX(4px); /* 悬停时图标右移 */
+}
+
+/* 表单底部 */
+.form-footer {
+    text-align: center; /* 居中 */
+    margin-top: 30px; /* 顶部间距 */
+    padding-top: 20px; /* 内边距 */
+    border-top: 1px solid #e5e7eb; /* 上边框分隔 */
+}
+
+.back-link {
+    display: inline-flex; /* 内联 flex */
+    align-items: center; /* 垂直居中 */
+    gap: 8px; /* 图标与文字间距 */
+    color: #64748b; /* 默认颜色 */
+    text-decoration: none; /* 去掉下划线 */
+    font-weight: 500; /* 半粗体 */
+    transition: all 0.3s ease; /* 过渡动画 */
+    padding: 8px 16px; /* 内边距 */
+    border-radius: 8px; /* 圆角 */
+}
+
+.back-link:hover {
+    color: #3b82f6; /* 悬停字体颜色 */
+    background: #f1f5f9; /* 悬停背景 */
+    transform: translateX(-4px); /* 悬停左移 */
+}
+
+.back-icon {
+    transition: transform 0.3s ease; /* 图标动画 */
+}
+
+.back-link:hover .back-icon {
+    transform: translateX(-2px); /* 图标左移 */
+}
+
+/* 响应式设计 - 中等屏幕 */
+@media (max-width: 968px) {
+    .main-container {
+        grid-template-columns: 1fr; /* 单列布局 */
+        max-width: 500px; /* 最大宽度 */
+    }
+
+    .decorative-side {
+        padding: 40px 30px; /* 内边距缩小 */
+        min-height: 300px; /* 最小高度 */
+    }
+
+    .decor-content h1 {
+        font-size: 2rem; /* 标题缩小 */
+    }
+
+    .form-side {
+        padding: 40px 30px; /* 表单内边距缩小 */
+    }
+}
+
+/* 响应式设计 - 小屏幕 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px; /* 页面内边距更小 */
+    }
+
+    .decorative-side {
+        padding: 30px 20px; /* 内边距缩小 */
+    }
+
+    .decor-content h1 {
+        font-size: 1.8rem; /* 标题缩小 */
+    }
+
+    .form-side {
+        padding: 30px 20px; /* 表单内边距缩小 */
+    }
+
+    .form-header h2 {
+        font-size: 1.7rem; /* 表单标题缩小 */
+    }
+
+    .input-wrapper input,
+    .textarea-wrapper textarea {
+        padding: 14px 42px 14px 14px; /* 输入框内边距缩小 */
+    }
+}

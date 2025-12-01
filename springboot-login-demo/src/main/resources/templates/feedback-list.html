@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Status</title>
+    <link rel="stylesheet" th:href="@{/feedback-list.css}">
+</head>
+<body>
+
+<h2>Feedback Status List</h2>
+
+<!-- 选择状态查询 -->
+<form th:action="@{/feedback/list}" method="get">
+    <label for="status">Filter by status:</label>
+    <select name="status" id="status">
+        <option value="">All</option>
+        <option value="Non Viewed" th:selected="${status=='Non Viewed'}">Non Viewed</option>
+        <option value="Viewed" th:selected="${status=='Viewed'}">Viewed</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+<!-- 展示 Status + Product -->
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Product</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="fb : ${feedbacks}">
+        <td th:text="${fb.product}"></td>
+        <td th:text="${fb.status}"></td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/consumer}">Back</a>
+
+</body>
+</html>

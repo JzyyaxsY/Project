@@ -1,0 +1,173 @@
+/* ----------------------------- */
+/* 全局背景：深色+科技蓝紫渐变+粒子光点 */
+/* ----------------------------- */
+body {
+    margin: 0;
+    font-family: "Orbitron", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 20% 20%, #1d2340, #0f1226 60%, #0a0d1c 100%);
+    height: 100vh;
+    color: #dce3ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* 背景粒子 */
+body::before {
+    content: "";
+    position: absolute;
+    width: 2500px;
+    height: 2500px;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='2' fill='%2399aaff'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    animation: moveStars 80s linear infinite;
+}
+
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+/* ----------------------------- */
+/* 标题：强科技感霓虹效果 */
+/* ----------------------------- */
+.welcome-title {
+    font-size: 48px;
+    font-weight: 700;
+    text-shadow: 0 0 15px #4a7cf7, 0 0 30px #6a9cff;
+    margin-bottom: 60px;
+    letter-spacing: 2px;
+    animation: glowPulse 3s infinite ease-in-out;
+}
+
+@keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 10px #4a7cf7, 0 0 25px #6a9cff; }
+    50% { text-shadow: 0 0 20px #70a0ff, 0 0 40px #8ab2ff; }
+}
+
+/* ----------------------------- */
+/* 入口卡片布局 */
+/* ----------------------------- */
+.entry-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+/* ----------------------------- */
+/* 卡片（玻璃拟态 + 霓虹边框 + 漂浮） */
+/* ----------------------------- */
+.entry-box {
+    width: 250px;
+    height: 160px;
+    backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(90,130,255,0.3);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.35s ease;
+    box-shadow: 0 0 18px rgba(100,130,255,0.15);
+}
+
+/* 卡片光效 */
+.entry-box::before {
+    content: "";
+    position: absolute;
+    width: 180%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #6a8eff, #9bb4ff, transparent);
+    top: -2px;
+    left: -40%;
+    transition: 0.35s;
+    opacity: 0.5;
+}
+
+.entry-box:hover::before {
+    left: 40%;
+    opacity: 1;
+}
+
+/* 卡片悬浮动画 */
+.entry-box:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 25px rgba(110,150,255,0.4);
+    border-color: rgba(110,140,255,0.7);
+}
+
+/* 入口文字 */
+.entry-box a {
+    color: #dce3ff;
+    font-size: 20px;
+    text-shadow: 0 0 8px rgba(120,150,255,0.7);
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.entry-box:hover a {
+    color: #ffffff;
+    text-shadow: 0 0 12px #9bb4ff;
+}
+
+/* ----------------------------- */
+/* 不同入口专属色 */
+/* ----------------------------- */
+#business {
+    border-color: #67a1ff;
+}
+
+#consumer {
+    border-color: #b878ff;
+}
+
+/* ----------------------------- */
+/* Logout 按钮：霓虹按钮 */
+/* ----------------------------- */
+.logout-btn {
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #ff4f6e, #d743fe);
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+    box-shadow: 0 0 15px rgba(255,70,160,0.5);
+    transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 25px rgba(255,70,160,0.7),
+                0 0 40px rgba(255,70,160,0.3);
+}
+
+/* ----------------------------- */
+/* 小屏优化 */
+/* ----------------------------- */
+@media (max-width: 650px) {
+    .entry-row {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .entry-box {
+        width: 260px;
+        height: 150px;
+    }
+}
+/* 背景粒子层放最底层 */
+body::before {
+    z-index: -1;
+}
+
+/* 页面内容整体提高层级 */
+body > * {
+    position: relative;
+    z-index: 2;
+}

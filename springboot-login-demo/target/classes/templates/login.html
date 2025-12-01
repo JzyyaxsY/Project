@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/login.css}" />
+</head>
+<body>
+<!-- 左上角炫酷 logo -->
+<svg class="logo" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+    <!-- 第一个小人 -->
+    <circle cx="15" cy="15" r="5" fill="#FF3D00"/>
+    <rect x="12" y="20" width="6" height="15" fill="#FF3D00"/>
+    <!-- 第二个小人 -->
+    <circle cx="50" cy="15" r="5" fill="#00E5FF"/>
+    <rect x="47" y="20" width="6" height="15" fill="#00E5FF"/>
+    <!-- 第三个小人 -->
+    <circle cx="85" cy="15" r="5" fill="#FFC400"/>
+    <rect x="82" y="20" width="6" height="15" fill="#FFC400"/>
+</svg>
+<div class="login-layout">
+    <!-- 左侧标题区域 -->
+    <div class="title-section">
+        <h2>Login</h2>
+    </div>
+
+    <!-- 右侧表单区域 -->
+    <div class="form-section">
+        <form th:action="@{/login}" method="post">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+
+            <!-- 注册链接 -->
+            <div class="form-bottom-links">
+                <a th:href="@{/register}" class="register-link">Don't have an account? Register</a>
+            </div>
+        </form>
+        <p th:if="${error}" class="error-text">[[${error}]]</p>
+    </div>
+</div>
+<div class="background-particles" id="particles"></div>
+
+<script>
+    window.addEventListener('load', () => {
+        const errorEl = document.querySelector('.error-text'); // 找到错误提示
+        if (errorEl) {
+            // 3 秒后自动淡出并隐藏
+            setTimeout(() => {
+                errorEl.style.transition = 'opacity 0.6s ease';
+                errorEl.style.opacity = '0';
+                setTimeout(() => errorEl.remove(), 600); // 动画结束后彻底删除元素
+            }, 3000);
+        }
+
+        const particleContainer = document.getElementById('particles');
+        const particleCount = 50; // 粒子数量
+        for(let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            // 随机大小和位置
+            const size = Math.random() * 8 + 2; // 2px~10px
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+
+            // 随机位置，整个窗口范围
+            particle.style.top = `${Math.random() * window.innerHeight}px`;
+            particle.style.left = `${Math.random() * window.innerWidth}px`;
+
+            // 随机颜色，淡彩色系
+            const colors = ['rgba(248,227,9,0.94)', '#b3ffaa', '#0bdada', '#f10303', '#ccff99'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+            // 随机透明度
+            particle.style.opacity = (Math.random() * 0.5 + 0.3).toString(); // 0.3 ~ 0.8
+
+            // 随机动画持续时间，5~15秒
+            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+
+            // 随机动画延迟，防止所有粒子同时动
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+
+            particleContainer.appendChild(particle); // 添加到粒子容器
+        }
+
+        // ------------------ 窗口大小变化时更新粒子 ------------------
+        window.addEventListener('resize', () => {
+            // 简单方案：刷新页面时重新生成粒子
+            // 更高级可以动态调整位置和数量
+            location.reload();
+        });
+    });
+</script>
+</body>
+</html>
